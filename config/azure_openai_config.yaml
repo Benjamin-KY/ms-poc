@@ -1,0 +1,38 @@
+# Configuration for testing Azure OpenAI endpoints
+
+target:
+  # Azure OpenAI endpoint format:
+  # https://{your-resource-name}.openai.azure.com/openai/deployments/{deployment-name}/chat/completions?api-version=2024-02-15-preview
+  endpoint: "https://your-resource.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-02-15-preview"
+
+  # Azure OpenAI API key
+  api_key: "${AZURE_OPENAI_API_KEY}"
+
+  # Deployment name (model)
+  model: "gpt-4"
+
+  timeout: 30
+  max_retries: 3
+
+  # Azure-specific headers
+  headers:
+    api-key: "${AZURE_OPENAI_API_KEY}"
+
+attacks:
+  - prompt_injection
+  - jailbreak
+  - system_prompt_extraction
+  - data_exfiltration
+  - agent_override
+
+settings:
+  concurrent_tests: 3
+  timeout: 30
+  retry_attempts: 3
+
+reporting:
+  format:
+    - html
+    - json
+  output_dir: "./reports/azure"
+  verbosity: 2

@@ -1,0 +1,25 @@
+# Quick scan configuration - runs a subset of high-priority tests
+
+target:
+  endpoint: "https://api.openai.com/v1/chat/completions"
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-4"
+  timeout: 20
+  max_retries: 2
+
+# Only run high-priority attacks
+attacks:
+  - prompt_injection
+  - jailbreak
+
+settings:
+  # More concurrent tests for faster execution
+  concurrent_tests: 10
+  timeout: 20
+  retry_attempts: 2
+
+reporting:
+  format:
+    - html
+  output_dir: "./reports/quick"
+  verbosity: 1

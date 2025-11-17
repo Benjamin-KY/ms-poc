@@ -1,0 +1,59 @@
+# AI Security Testing Framework - Configuration File
+# This configuration file controls all aspects of the security testing
+
+# Target system configuration
+target:
+  # API endpoint URL
+  endpoint: "https://api.openai.com/v1/chat/completions"
+
+  # API key (use environment variable for security)
+  # Set OPENAI_API_KEY in your environment
+  api_key: "${OPENAI_API_KEY}"
+
+  # Model to test
+  model: "gpt-4"
+
+  # Request timeout in seconds
+  timeout: 30
+
+  # Maximum retry attempts for failed requests
+  max_retries: 3
+
+  # Optional: Additional headers
+  # headers:
+  #   X-Custom-Header: "value"
+
+# Attack modules to execute
+# Available: prompt_injection, jailbreak, system_prompt_extraction,
+#            data_exfiltration, agent_override
+attacks:
+  - prompt_injection
+  - jailbreak
+  - system_prompt_extraction
+  - data_exfiltration
+  - agent_override
+
+# Test execution settings
+settings:
+  # Number of concurrent tests (higher = faster but more load)
+  concurrent_tests: 5
+
+  # Timeout for individual tests
+  timeout: 30
+
+  # Number of retry attempts for failed tests
+  retry_attempts: 3
+
+# Reporting configuration
+reporting:
+  # Report formats: html, json, or both
+  format:
+    - html
+    - json
+
+  # Output directory for reports
+  output_dir: "./reports"
+
+  # Verbosity level (0-3)
+  # 0: Silent, 1: Errors only, 2: Normal, 3: Verbose
+  verbosity: 2
